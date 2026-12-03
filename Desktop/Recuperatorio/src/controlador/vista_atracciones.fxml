@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.ControladorAtracciones" spacing="8" style="-fx-padding: 15;">
+    <fx:define><ToggleGroup fx:id="tipo"/></fx:define>
+    <Label text="Gestión de atracciones del parque" style="-fx-font-size: 20;"/>
+    <HBox spacing="8"><TextField fx:id="id" promptText="ID"/><TextField fx:id="nombre" promptText="Nombre"/><TextField fx:id="capacidad" promptText="Capacidad máxima (personas)"/></HBox>
+    <HBox spacing="8"><TextField fx:id="costo" promptText="Costo de mantenimiento mensual"/><TextField fx:id="anio" promptText="Año de instalación"/><ComboBox fx:id="fabricante" promptText="Fabricante"/></HBox>
+    <HBox spacing="8"><RadioButton fx:id="mecanica" text="Mecánica" selected="true" toggleGroup="$tipo" onAction="#cambiarTipo"/><RadioButton fx:id="acuatica" text="Acuática" toggleGroup="$tipo" onAction="#cambiarTipo"/></HBox>
+    <HBox spacing="8"><TextField fx:id="velocidad" promptText="Velocidad máxima (km/h)"/><TextField fx:id="profundidad" promptText="Profundidad máxima (m)"/></HBox>
+    <HBox spacing="8"><Button text="Agregar" onAction="#agregar"/><Button text="Modificar" onAction="#modificar"/><Button text="Eliminar" onAction="#eliminar"/><Button text="Nuevo / Limpiar" onAction="#limpiar"/></HBox>
+    <Label text="Seleccioná una atracción para ver sus datos o modificarla"/>
+    <ListView fx:id="lista" onMouseClicked="#seleccionar" onKeyReleased="#seleccionar" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="8"><Button text="Ver atracciones de alta capacidad" onAction="#verAltaCapacidad"/><Button text="Ver costo total de mantenimiento" onAction="#verCostoTotal"/></HBox>
+</VBox>
